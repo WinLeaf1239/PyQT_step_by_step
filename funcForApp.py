@@ -45,8 +45,6 @@ class Functions:
     def changeMonths(self, i:int): 
         self.todayMonth += i
         return f'{self.listMonths[self.todayMonth % 12]}, {self.todayYear}'
-
-        #print(listMonths[todayMonth % 12])
         
 
     def createGridTable(self, buttonList, startMonth, midMonth):
@@ -63,6 +61,12 @@ class Functions:
         self.pushButton.clicked.connect(lambda: func.saveTextAndWriteIntoListWidget(self.lineEdit, self.buttonGroup.checkedButton()))
         self.pushButton.clicked.connect(lambda: func.getInformationFromCsv(self.buttonGroup.checkedButton(), self.listWidget))
 
+        
+        self.labelMonthAndYear.setText(func.changeMonths(0))
+        
+        self.leftButton.clicked.connect(lambda : self.labelMonthAndYear.setText(func.changeMonths(-1)))
+        self.rightButton.clicked.connect(lambda : self.labelMonthAndYear.setText(func.changeMonths(1))) 
+
     def creater(self):
         self.grid.addWidget(self.listWidget, 8, 0, 3, 7)
         self.grid.addWidget(self.lineEdit, 11, 0, 1, 5)
@@ -78,21 +82,24 @@ class Functions:
         self.grid.addWidget(self.labelMonthAndYear, 0, 3) 
         self.grid.addWidget(self.rightButton, 0, 6)
 
+        self.pushButton.setObjectName('addButton')          # имя для стиля
+        self.labelMonthAndYear.setObjectName('monthLabel')
+        for column in range(7):
+            self.grid.setColumnStretch(column, 1)           # ширина колонок
 
-        self.labelMonthAndYear.setText(func.changeMonths(0))
-        
-        self.leftButton.clicked.connect(lambda : self.labelMonthAndYear.setText(func.changeMonths(-1)))
-        self.rightButton.clicked.connect(lambda : self.labelMonthAndYear.setText(func.changeMonths(1))) 
+        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'style.qss')
+        with open(path, encoding='utf-8') as file:
+            self.app.setStyleSheet(file.read())
 
         self.root.show()
 
         sys.exit(self.app.exec())        
 
 
-
-
     def saveTextAndWriteIntoListWidget(self, inputText: QLineEdit,
                                        dateButton: QAbstractButton):
+        if inputText.text() == "":
+            return
         text = inputText.text()
         date = dateButton.text()
         df = pd.DataFrame({'Date' : [date], 'Text' : [text]})

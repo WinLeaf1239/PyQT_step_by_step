@@ -1,0 +1,9 @@
+QPushButton {
+    background-color: #313244;   /* цвет фона */
+    color: white;                /* цвет текста */
+    border: 2px solid #89b4fa;   /* рамка: толщина, тип, цвет */
+    border-radius: 8px;          /* скругление углов */
+    padding: 8px;                /* отступ внутри */
+    font-size: 14px;             /* размер шрифта */
+    font-weight: bold;           /* жирный */
+}
