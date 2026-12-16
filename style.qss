@@ -1,9 +1,129 @@
+/* ==========================================
+   Глобальные настройки приложения
+   ========================================== */
+QWidget {
+    background-color: #f4f6f9; /* Светлый современный фон */
+    color: #333333;
+    font-family: "Segoe UI", "Arial", sans-serif;
+    font-size: 14px;
+}
+
+/* ==========================================
+   Заголовок: Месяц и Год (QLabel)
+   ========================================== */
+QLabel {
+    font-size: 18px;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+/* Дни недели (ПН, ВТ, СР...) - они тоже QLabel, 
+   но мы можем сделать их чуть меньше или жирнее, 
+   если зададим им object name, или оставим как есть */
+
+/* ==========================================
+   Кнопки дней календаря (QPushButton)
+   ========================================== */
 QPushButton {
-    background-color: #313244;   /* цвет фона */
-    color: white;                /* цвет текста */
-    border: 2px solid #89b4fa;   /* рамка: толщина, тип, цвет */
-    border-radius: 8px;          /* скругление углов */
-    padding: 8px;                /* отступ внутри */
-    font-size: 14px;             /* размер шрифта */
-    font-weight: bold;           /* жирный */
+    background-color: #ffffff;
+    border: 1px solid #dcdde1;
+    border-radius: 6px; /* Скругленные углы */
+    padding: 8px;
+    color: #2c3e50;
+    font-weight: 500;
+}
+
+/* При наведении курсора */
+QPushButton:hover {
+    background-color: #e8f0fe;
+    border: 1px solid #a0c4ff;
+}
+
+/* ВЫБРАННЫЙ день (так как у тебя setCheckable(True)) */
+QPushButton:checked {
+    background-color: #4a90e2;
+    color: #ffffff;
+    border: 1px solid #357abd;
+    font-weight: bold;
+}
+
+/* НЕАКТИВНЫЕ дни (прошлый/следующий месяц, setEnabled(False)) */
+QPushButton:disabled {
+    background-color: #f4f6f9;
+    color: #b2bec3;
+    border: 1px solid #ecf0f1;
+}
+
+/* ==========================================
+   Кнопки навигации (< и >) и кнопка "Добавить"
+   ========================================== */
+/* Чтобы стилизовать их иначе, лучше задать им objectName в Python.
+   Но пока можно использовать универсальные правила или хак с текстом, 
+   либо просто добавить objectName (см. раздел 5 ниже) */
+
+QPushButton#leftButton, QPushButton#rightButton {
+    background-color: #4a90e2;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+QPushButton#leftButton:hover, QPushButton#rightButton:hover {
+    background-color: #357abd;
+}
+
+QPushButton#pushButton {
+    background-color: #2ecc71;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+QPushButton#pushButton:hover {
+    background-color: #27ae60;
+}
+
+/* ==========================================
+   Поле ввода задачи (QLineEdit)
+   ========================================== */
+QLineEdit {
+    background-color: #ffffff;
+    border: 2px solid #dcdde1;
+    border-radius: 6px;
+    padding: 8px 12px;
+    /* selection-background-color: #4a90e2; */
+}
+
+QLineEdit:focus {
+    border: 2px solid #4a90e2; /* Подсветка при наборе текста */
+}
+
+/* ==========================================
+   Список задач (QListWidget)
+   ========================================== */
+QListWidget {
+    background-color: #ffffff;
+    border: 1px solid #dcdde1;
+    border-radius: 8px;
+    padding: 4px;
+    outline: none; /* Убирает стандартную рамку фокуса ОС */
+}
+
+/* Элемент внутри списка при наведении и выборе */
+QListWidget::item {
+    padding: 8px;
+    border-radius: 4px;
+    margin: 2px 0;
+}
+
+QListWidget::item:hover {
+    background-color: #f0f4f8;
+}
+
+QListWidget::item:selected {
+    background-color: #4a90e2;
+    color: white;
 }

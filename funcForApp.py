@@ -27,24 +27,29 @@ class Functions:
         self.leftButton = QPushButton()
         self.rightButton = QPushButton()
         self.labelMonthAndYear = QLabel()
+
+        self.leftButton.setObjectName("leftButton")
+        self.rightButton.setObjectName("rightButton")
+        self.pushButton.setObjectName("pushButton")
+
         self.buttonGroup = QButtonGroup(self.root)
         self.monthDict = {0: 31, 1: 31, 2: 28, 3: 31, 4: 30, 5: 31, 6: 30, 7: 31, 8: 31, 9: 30, 10: 31, 11: 30, 12: 31}
         self.listMonths = ['Декабрь', 'Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь']
         self.labelList = ['ПН', 'ВТ', 'СР', 'ЧТ', 'ПТ', 'СБ', 'ВС']
 
 
+    def changeMonths(self, i:int):
+        self.todayMonth += i
+        return self.todayMonth %12
+
     def createMonthLists(self):
         startMonth = [i for i in range(self.monthDict.get((self.todayMonth - 1)) - self.today + 1, self.monthDict.get((self.todayMonth - 1)) + 1)]
         midMonth = [i for i in range(1, self.monthDict.get(self.todayMonth) + 1)]
         endMonth = [i for i in range(1, 43 -  len(startMonth) - len(midMonth))]
+        print(self.todayMonth)
 
         buttonList = startMonth + midMonth + endMonth
         return buttonList, startMonth, midMonth
-
-
-    def changeMonths(self, i:int): 
-        self.todayMonth += i
-        return f'{self.listMonths[self.todayMonth % 12]}, {self.todayYear}'
         
 
     def createGridTable(self, buttonList, startMonth, midMonth):
@@ -62,12 +67,14 @@ class Functions:
         self.pushButton.clicked.connect(lambda: func.getInformationFromCsv(self.buttonGroup.checkedButton(), self.listWidget))
 
         
-        self.labelMonthAndYear.setText(func.changeMonths(0))
-        
-        self.leftButton.clicked.connect(lambda : self.labelMonthAndYear.setText(func.changeMonths(-1)))
-        self.rightButton.clicked.connect(lambda : self.labelMonthAndYear.setText(func.changeMonths(1))) 
 
     def creater(self):
+        self.labelMonthAndYear.setText(str(func.changeMonths(0)))
+        
+        self.leftButton.clicked.connect(lambda : self.labelMonthAndYear.setText(str(func.changeMonths(-1))))
+        self.rightButton.clicked.connect(lambda : self.labelMonthAndYear.setText(str(func.changeMonths(1))))
+
+
         self.grid.addWidget(self.listWidget, 8, 0, 3, 7)
         self.grid.addWidget(self.lineEdit, 11, 0, 1, 5)
         self.grid.addWidget(self.pushButton, 11, 5, 1, 2)
@@ -81,15 +88,6 @@ class Functions:
         self.grid.addWidget(self.leftButton, 0, 0) 
         self.grid.addWidget(self.labelMonthAndYear, 0, 3) 
         self.grid.addWidget(self.rightButton, 0, 6)
-
-        self.pushButton.setObjectName('addButton')          # имя для стиля
-        self.labelMonthAndYear.setObjectName('monthLabel')
-        for column in range(7):
-            self.grid.setColumnStretch(column, 1)           # ширина колонок
-
-        path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'style.qss')
-        with open(path, encoding='utf-8') as file:
-            self.app.setStyleSheet(file.read())
 
         self.root.show()
 
@@ -128,6 +126,9 @@ func = Functions()
 
 group, start, mid = func.createMonthLists()
 creater = func.createGridTable(group, start, mid)
+
+
+
 func.creater()
 
 
