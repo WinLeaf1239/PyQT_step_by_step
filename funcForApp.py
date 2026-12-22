@@ -134,6 +134,8 @@ QListWidget::item:selected {
 }
 """
 
+        # self.app = QApplication(sys.argv)
+        # self.app.setStyleSheet(STYLE_QSS)
 
 class Functions:
 
@@ -141,8 +143,6 @@ class Functions:
         self.todayDay = datetime.date.today().day
         self.todayMonth = datetime.date.today().month
         self.todayYear = datetime.date.today().year
-        self.app = QApplication(sys.argv)
-        self.app.setStyleSheet(STYLE_QSS)
         self.root = QWidget()
         self.grid = QGridLayout()
         self.listWidget = QListWidget()
@@ -169,7 +169,6 @@ class Functions:
 
         self.buttonList = self.startMonth + self.midMonth + self.endMonth
 
-
     def changeMonths(self, i:int): 
         totalMonths = self.todayYear * 12 + (self.todayMonth - 1) + i
         self.todayYear = totalMonths // 12
@@ -184,7 +183,7 @@ class Functions:
         for i in range(0, len(self.buttonList)):
             dateButton = QPushButton(str(self.buttonList[i]))
             dateButton.setCheckable(True)
-            dateButton.clicked.connect(lambda: func.getInformationFromCsv(self.buttonGroup.checkedButton(), self.listWidget))
+            dateButton.clicked.connect(lambda: self.getInformationFromCsv(self.buttonGroup.checkedButton(), self.listWidget))
             self.buttonGroup.addButton(dateButton)
             if i < self.today or i >= len(self.startMonth) + len(self.midMonth):
                 dateButton.setEnabled(False)
@@ -210,17 +209,12 @@ class Functions:
         self.grid.addWidget(self.labelMonthAndYear, 0, 1, 1, 5) 
         self.grid.addWidget(self.rightButton, 0, 6)
 
-
-        self.labelMonthAndYear.setText(func.changeMonths(0))
+        self.labelMonthAndYear.setText(self.changeMonths(0))
         
-        self.leftButton.clicked.connect(lambda : self.labelMonthAndYear.setText(func.changeMonths(-1)))
-        self.rightButton.clicked.connect(lambda : self.labelMonthAndYear.setText(func.changeMonths(1))) 
-
+        self.leftButton.clicked.connect(lambda : self.labelMonthAndYear.setText(self.changeMonths(-1)))
+        self.rightButton.clicked.connect(lambda : self.labelMonthAndYear.setText(self.changeMonths(1))) 
 
         self.root.show()
-
-        sys.exit(self.app.exec())        
-
 
     def saveTextAndWriteIntoListWidget(self, inputText: QLineEdit,
                                        dateButton: QAbstractButton):
@@ -250,8 +244,42 @@ class Functions:
             listWidget.clear()
 
 
-func = Functions()
-func.creater()
+class Login(QWidget):
+    def __init__(self):
+        super().__init__()
+        self.setWindowTitle("Вход")
+        self.resize(300, 180)
+
+        self.regInput = QLineEdit()
+        self.regInput.setPlaceholderText("Логин")
+
+        self.passInput = QLineEdit()
+        self.passInput.setPlaceholderText("Пароль")
+        self.passInput.setEchoMode(QLineEdit.EchoMode.Password)
+
+        self.loginButton = QPushButton("Войти")
+        self.loginButton.setObjectName("addButton")
+        self.loginButton.clicked.connect(self.open_calendar)
+
+        layout = QVBoxLayout(self)
+        layout.addWidget(self.regInput)
+        layout.addWidget(self.passInput)
+        layout.addWidget(self.loginButton)
+
+
+    def open_calendar(self):
+        self.calendar = Functions()
+        self.calendar.creater()
+
+
+if __name__ == "__main__":
+    app = QApplication(sys.argv)
+    app.setStyleSheet(STYLE_QSS)  # Применяем стили ко всему приложению сразу (и к Login, и к Functions)
+
+    window = Login()
+    window.show()
+
+    sys.exit(app.exec())
 
 
 
